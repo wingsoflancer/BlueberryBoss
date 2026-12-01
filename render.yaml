@@ -3,6 +3,6 @@ services:
     name: blueberry-boss
     runtime: node
     plan: free
-    buildCommand: npm install
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/scores

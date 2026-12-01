@@ -37,12 +37,12 @@ Set the `PORT` environment variable to use a different port.
 
 ## Deploying
 
-The game page is hosted on Vercel and the Express server on Render. Vercel can't host the server because it keeps games in memory and in files.
+The whole app runs as one web service on [Render](https://render.com). The Express server serves both the API and the built game.
 
-1. **Render (server):** in Render, choose **New → Blueprint** and pick this repo. It reads [render.yaml](render.yaml) and creates a free web service called `blueberry-boss`.
-2. **Vercel (game):** import this repo in Vercel. [vercel.json](vercel.json) builds the game into `client/dist` and passes every `/api/...` request on to Render.
+In Render, choose **New → Blueprint** and pick this repo. It reads [render.yaml](render.yaml) and creates a free web service called `blueberry-boss` that:
 
-If Render gives your service a URL other than `https://blueberry-boss.onrender.com`, update the `destination` in `vercel.json` to match.
+- builds with `npm install --include=dev && npm run build`, which builds the game into `client/dist`
+- starts with `npm start`, on the port Render provides in `PORT`
 
 On Render's free plan, the server sleeps after about 15 minutes with no visitors, so the first request after that takes up to a minute. The free plan also has no permanent disk, so saved games and high scores are wiped whenever the server restarts or redeploys.
 
