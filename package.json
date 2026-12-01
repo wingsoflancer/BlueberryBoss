@@ -1,0 +1,24 @@
+{
+  "name": "blueberry-boss",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sell blueberries and learn economics! A Node + React game.",
+  "scripts": {
+    "dev": "concurrently -n server,game -c green,magenta \"npm:server\" \"npm:client\"",
+    "server": "node --watch-path=server --watch-path=shared server/index.js",
+    "client": "vite client",
+    "build": "vite build client",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "vite": "^6.0.7"
+  }
+}
